@@ -12,7 +12,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 > that stopped hand-maintaining `tools.json` and made it a direct projection
 > of the live server's own tool definitions instead.
 
-## Unreleased (repository only, no server change)
+## Repository changes published with 3.4.0 (no server change)
 
 - `server.json` carries `icons` (the 512 px PNG and the SVG logomark served by evlek.app). The registry entry shows them from the
   next published version; 3.2.2 in the registry is immutable.
@@ -22,6 +22,48 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `registry-status.yml`: a manual workflow that marks pre-3.0 registry versions as deprecated.
 - README: the broken Smithery badge is removed (there is no Smithery entry at the moment); the intro states the scope in the
   canonical words; Gemini CLI and Cline install notes.
+
+## 3.4.0 (2026-12-12)
+
+Synced to the live server (`tools.json` equals the live `tools/list`; `TOOLS.md` from the source export).
+
+- **`publisherKind`:** listing cards of `search_listings` and `fetch`, the `get_listing` detail and the `compare_listings`
+  rows gain one field, `office` | `member` | `individual` | null. It is null until the matching feature opens on evlek.app.
+  The free-text `search` tool does not carry it. Addition only; no tool, input schema or description changes.
+- README: Claude install steps now start from Claude's connector directory.
+
+## 3.3.4 (2026-12-12)
+
+- **Price index:** where the index publishes no figure by rule (land and commercial rows are counts), `market_stats` says so
+  ("No single figure is published for this selection") instead of "not enough listings".
+- **Price index widget** fits its inline height on a 375 px phone; new URI `ui://evlek/price-index-v7.html`.
+- **ChatGPT widget origin:** the widgets work from ChatGPT's new per-app sandbox origin (OpenAI's change of 15 December 2026).
+
+## 3.3.3 (2026-12-07)
+
+- Claude's side panel gets the narrow map layout (map on top, list below); no scrollbar inside the inline cards; map and
+  search links carry their source. Widget URIs move to `-v6`.
+
+## 3.3.2 (2026-12-06)
+
+- The "Map" button shows again in Claude and ChatGPT; links opened from Claude carry `utm_source=claude.ai`.
+
+## 3.3.1 (2026-12-06)
+
+- Claude: the inline cards fit their frame and the map button shows.
+
+## 3.3.0 (2026-12-05)
+
+- **Site-first widget:** a compact inline view (summary, four cards, "See all on Evlek" and "Map"); the listing detail puts
+  "Open on Evlek" under the price; full-screen list and map in ChatGPT and Claude.
+- **Links:** every listing, city and search link is the site's canonical address and says where the visit came from.
+- **Search quality:** a covering feature answers the request ("pool" matches shared or private pools); `list_locations`
+  answers in a compact text; place names no longer fall back to a similar village.
+- Tool descriptions say when to use each tool; contact details are never included.
+
+## 3.2.3 (2026-11-17)
+
+- `market_stats` reads the same nightly price index as evlek.app's price pages. Tool names, schemas and widget URIs unchanged.
 
 ## 3.2.2 (2026-10-30)
 
