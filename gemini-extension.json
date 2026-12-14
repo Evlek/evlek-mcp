@@ -1,6 +1,6 @@
 {
   "name": "evlek",
-  "version": "3.2.2",
+  "version": "3.4.0",
   "description": "Live Northern Cyprus (KKTC/TRNC) property listings and asking-price data. Read-only, 8 tools.",
   "mcpServers": {
     "evlek": {

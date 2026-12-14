@@ -2,7 +2,7 @@
   {
     "name": "search_listings",
     "title": "Search Northern Cyprus property listings",
-    "description": "Use this when the user wants to find or see property listings; results are shown with real photos in the Evlek widget. Search live Evlek property listings for sale and long-term rent in Northern Cyprus (KKTC/TRNC; prices in GBP unless a currency is given; 2+1 means bedrooms 2) with structured filters: transaction, city, district, property type, bedrooms, price, areas, amenities, nearby university. Pass the user's language as `locale` (tr|en|ru|de|ar): the text, amenity names, number formats and links follow it. Returns at most 10 listings per call, each as one readable line (type, place, price, rooms, area, a deterministic sentence, data notes, canonical link) plus a structured card; continue with the `nextCursor` of a group. Without `transaction`, listings for sale and for rent come as two separate groups, each with its own cursor that is only valid together with that group's transaction. Place names in any language are resolved; an unknown place returns suggestions instead of results. An amenity that cannot be filtered on is reported as not applied. Returns advertised asking-price and listing facts only: not a valuation, verification of property-specific claims, forecast, ranking or recommendation.",
+    "description": "Use this when the user wants to find or see property listings; results are shown with real photos in the Evlek widget. Search live Evlek property listings for sale and long-term rent in Northern Cyprus (KKTC/TRNC; prices in GBP unless a currency is given; 2+1 means bedrooms 2) with structured filters: transaction, city, district, property type, bedrooms, price, areas, amenities, nearby university. Pass the user's language as `locale` (tr|en|ru|de|ar): the text, amenity names, number formats and links follow it. Returns at most 10 listings per call, each as one readable line (type, place, price, rooms, area, a deterministic sentence, data notes, Evlek page) plus a structured card; continue with the `nextCursor` of a group. Without `transaction`, listings for sale and for rent come as two separate groups, each with its own cursor, valid only with that group's transaction. Place names in any language are resolved; an unknown place returns suggestions instead of results. An amenity that cannot be filtered on is reported as not applied. Returns advertised asking-price and listing facts only: not a valuation, verification of property-specific claims, forecast, ranking or recommendation. Contact details are never included: send the user to the listing's Evlek page.",
     "inputSchema": {
       "type": "object",
       "description": "Structured search over active Evlek property listings in Northern Cyprus (sale and long-term rent; holiday lets are not offered). Every field is optional; a listing must match ALL the fields you set. `transaction` is required when you filter or sort by price or page with `cursor`. At most 10 listings are returned per call; continue with `cursor`. Sort orders: newest = latest first (default), price-low = cheapest first, price-high = most expensive first, price-per-sqm-asc = lowest price per m², area-large / area-small = largest / smallest closed area, nearest-uni = closest to a university. Pass `locale` in the language the user writes in.",
@@ -608,13 +608,22 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "The requested amenities this listing has, in request order (canonical keys); empty when none were requested."
+                "description": "The listing's own amenity keys answering the request, in request order (pool_shared answers pool); empty when none."
               },
               "officeName": {
                 "type": [
                   "string",
                   "null"
                 ]
+              },
+              "publisherKind": {
+                "enum": [
+                  "office",
+                  "member",
+                  "individual",
+                  null
+                ],
+                "description": "Who publishes the listing: an office, an Evlek member, or an individual (rent only, no office). Null when unknown."
               },
               "dataQuality": {
                 "type": "object",
@@ -1049,13 +1058,13 @@
     },
     "_meta": {
       "ui": {
-        "resourceUri": "ui://evlek/listing-cards-v3-14.html",
+        "resourceUri": "ui://evlek/listing-cards-v6.html",
         "visibility": [
           "model",
           "app"
         ]
       },
-      "openai/outputTemplate": "ui://evlek/listing-cards-v3-14.html",
+      "openai/outputTemplate": "ui://evlek/listing-cards-v6.html",
       "openai/toolInvocation/invoking": "Searching Evlek listings…",
       "openai/toolInvocation/invoked": "Listings ready.",
       "openai/widgetDescription": "The widget already shows the listings; reply in at most 2 sentences and do not restate them. Do not add images from other sources or web search. If the user asks about one listing, call get_listing with its listing number."
@@ -1064,7 +1073,7 @@
   {
     "name": "search",
     "title": "Search Evlek property listings",
-    "description": "For research and citation lookups (deep research): free-text search of live Northern Cyprus (KKTC/TRNC) property listings on Evlek, in Turkish, English, Russian, German or Arabic. Returns matching listings as id/title/url, newest first (sale and rent as two groups when the query names neither). The answer language follows the language of the query. OpenAI deep-research compatible format, for research and citation clients. Use when: the caller only has a free-text query (\"2+1 apartment in Kyrenia under 150000 pounds\", \"EVL-100464\"). Not for: structured filters, paging or choosing the answer language.",
+    "description": "Use this when doing research or citation lookups (deep research): a free-text search of live Northern Cyprus (KKTC/TRNC) property listings on Evlek, in Turkish, English, Russian, German or Arabic, for a caller that only has a free-text query (\"2+1 apartment in Kyrenia under 150000 pounds\", \"EVL-100464\"). Returns matching listings as id/title/url, newest first (sale and rent as two groups when the query names neither). The answer language follows the language of the query. OpenAI deep-research compatible format, for research and citation clients. Not for: structured filters, paging or choosing the answer language. Contact details are never included: send the user to the listing's Evlek page.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1415,7 +1424,7 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "The requested amenities this listing has, in request order (canonical keys); empty when none were requested."
+                "description": "The listing's own amenity keys answering the request, in request order (pool_shared answers pool); empty when none."
               },
               "officeName": {
                 "type": [
@@ -2219,7 +2228,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "The requested amenities this listing has, in request order (canonical keys); empty when none were requested."
+                    "description": "The listing's own amenity keys answering the request, in request order (pool_shared answers pool); empty when none."
                   },
                   "officeName": {
                     "type": [
@@ -2314,13 +2323,13 @@
     },
     "_meta": {
       "ui": {
-        "resourceUri": "ui://evlek/listing-cards-v3-14.html",
+        "resourceUri": "ui://evlek/listing-cards-v6.html",
         "visibility": [
           "model",
           "app"
         ]
       },
-      "openai/outputTemplate": "ui://evlek/listing-cards-v3-14.html",
+      "openai/outputTemplate": "ui://evlek/listing-cards-v6.html",
       "openai/toolInvocation/invoking": "Searching Evlek listings…",
       "openai/toolInvocation/invoked": "Listings ready.",
       "openai/widgetDescription": "The widget already shows the listings; reply in at most 2 sentences and do not restate them. Do not add images from other sources or web search. If the user asks about one listing, call get_listing with its listing number."
@@ -2329,7 +2338,7 @@
   {
     "name": "fetch",
     "title": "Fetch full Evlek listing detail",
-    "description": "Fetch the full detail of one Evlek listing: title, price, location, rooms, areas, amenities, data-quality notes and the canonical link. The id is the listing id (UUID) from a search result, a listing number such as EVL-100464, or an evlek.app listing link; the answer language follows the link (English otherwise). A listing that is not available (it does not exist, is not public, or was removed) always gets the same answer. OpenAI deep-research compatible format, for research and citation clients. Use when: a listing id from a search result is known. Not for: discovering listings or choosing the answer language.",
+    "description": "Use this when a listing id from a search result is known: the full detail of one Evlek listing (title, price, location, rooms, areas, amenities, data-quality notes and its Evlek page). The id is the listing id (UUID) from a search result, a listing number such as EVL-100464, or an evlek.app listing link; the answer language follows the link (English otherwise). A listing that is not available (it does not exist, is not public, or was removed) always gets the same answer. OpenAI deep-research compatible format, for research and citation clients. Not for: discovering listings or choosing the answer language. Contact details are never included: send the user to the listing's Evlek page.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2813,13 +2822,22 @@
               "items": {
                 "type": "string"
               },
-              "description": "The requested amenities this listing has, in request order (canonical keys); empty when none were requested."
+              "description": "The listing's own amenity keys answering the request, in request order (pool_shared answers pool); empty when none."
             },
             "officeName": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "publisherKind": {
+              "enum": [
+                "office",
+                "member",
+                "individual",
+                null
+              ],
+              "description": "Who publishes the listing: an office, an Evlek member, or an individual (rent only, no office). Null when unknown."
             },
             "dataQuality": {
               "type": "object",
@@ -2951,13 +2969,13 @@
     },
     "_meta": {
       "ui": {
-        "resourceUri": "ui://evlek/listing-detail-v3-11.html",
+        "resourceUri": "ui://evlek/listing-detail-v6.html",
         "visibility": [
           "model",
           "app"
         ]
       },
-      "openai/outputTemplate": "ui://evlek/listing-detail-v3-11.html",
+      "openai/outputTemplate": "ui://evlek/listing-detail-v6.html",
       "openai/toolInvocation/invoking": "Loading listing detail…",
       "openai/toolInvocation/invoked": "Listing loaded.",
       "openai/widgetDescription": "The widget already shows the listing details; reply in at most 2 sentences and do not restate them. Do not add images from other sources or web search."
@@ -2966,7 +2984,7 @@
   {
     "name": "get_listing",
     "title": "Get an Evlek listing",
-    "description": "Get the full details of ONE public Evlek listing (sale or long-term rent) in the user's language. `ref` is the listing id (UUID), the listing number (EVL-100464 or just 100464) or an evlek.app listing link in any language. Returns the price, rooms, bathrooms, built area and plot area (always separate), the approximate location, features, the office name, dates, data-quality notes, photos with captions where they exist, AI virtual-staging before/after images when the office approved them (always labelled as AI-generated) and the canonical link. Contact details are never included: send the user to the link. A listing that is unknown or no longer public answers found:false with code NOT_FOUND (this is not an error). Pass the user's language as `locale` (tr, en, ru, de or ar).",
+    "description": "Use this when the user asks about ONE public Evlek listing (sale or long-term rent): its full details in the user's language. `ref` is the listing id (UUID), the listing number (EVL-100464 or just 100464) or an evlek.app listing link in any language. Returns the price, rooms, bathrooms, built area and plot area (always separate), the approximate location, features, the office name, dates, data-quality notes, photos with captions where they exist, AI virtual-staging before/after images when the office approved them (always labelled as AI-generated) and the listing's Evlek page. A listing that is unknown or no longer public answers found:false with code NOT_FOUND (this is not an error). Pass the user's language as `locale` (tr, en, ru, de or ar). Contact details are never included: send the user to the listing's Evlek page.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3602,6 +3620,15 @@
             "null"
           ]
         },
+        "publisherKind": {
+          "enum": [
+            "office",
+            "member",
+            "individual",
+            null
+          ],
+          "description": "Who publishes the listing: an office, an Evlek member, or an individual (rent only, no office). Null when unknown."
+        },
         "listedAt": {
           "type": [
             "string",
@@ -3813,13 +3840,13 @@
     },
     "_meta": {
       "ui": {
-        "resourceUri": "ui://evlek/listing-detail-v3-11.html",
+        "resourceUri": "ui://evlek/listing-detail-v6.html",
         "visibility": [
           "model",
           "app"
         ]
       },
-      "openai/outputTemplate": "ui://evlek/listing-detail-v3-11.html",
+      "openai/outputTemplate": "ui://evlek/listing-detail-v6.html",
       "openai/toolInvocation/invoking": "Loading listing detail…",
       "openai/toolInvocation/invoked": "Listing loaded.",
       "openai/widgetDescription": "The widget already shows the listing details; reply in at most 2 sentences and do not restate them. Do not add images from other sources or web search."
@@ -3828,7 +3855,7 @@
   {
     "name": "compare_listings",
     "title": "Compare Evlek listings",
-    "description": "Compare 2 to 4 public Evlek listings side by side in the user's language: price, price per m² (only when the built area is believable), rooms, bathrooms, built area and plot area (always separate), location, furnishing, key features and data-quality notes, plus a few descriptive highlights (lowest price, largest indoor area, most recently listed). `ids` takes listing ids (UUID), listing numbers (EVL-100464) or evlek.app listing links, in any mix; the order you give is kept. Sale and rent listings are never ranked against each other: a mixed request is shown in two groups with a warning. A reference that is unknown or no longer public is listed in `missingIds` with code NOT_FOUND (this is not an error). Descriptive facts only: no valuation and no recommendation. Pass the user's language as `locale` (tr, en, ru, de or ar).",
+    "description": "Use this when the user wants 2 to 4 public Evlek listings side by side, in the user's language: price, price per m² (only when the built area is believable), rooms, bathrooms, built area and plot area (always separate), location, furnishing, key features and data-quality notes, plus a few descriptive highlights (lowest price, largest indoor area, most recently listed). `ids` takes listing ids (UUID), listing numbers (EVL-100464) or evlek.app listing links, in any mix; the order you give is kept. Sale and rent listings are never ranked against each other: a mixed request is shown in two groups with a warning. A reference that is unknown or no longer public is listed in `missingIds` with code NOT_FOUND (this is not an error). Descriptive facts only: no valuation and no recommendation. Pass the user's language as `locale` (tr, en, ru, de or ar). Contact details are never included: send the user to each listing's Evlek page.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4097,6 +4124,15 @@
                   "null"
                 ]
               },
+              "publisherKind": {
+                "enum": [
+                  "office",
+                  "member",
+                  "individual",
+                  null
+                ],
+                "description": "Who publishes the listing: an office, an Evlek member, or an individual (rent only, no office). Null when unknown."
+              },
               "dataQuality": {
                 "type": "object",
                 "properties": {
@@ -4315,7 +4351,7 @@
   {
     "name": "market_stats",
     "title": "Northern Cyprus market statistics",
-    "description": "Market statistics for Northern Cyprus from asking prices of active public listings (not sales, valuations or forecasts). No city = the island by city; one city = its districts; several = side by side; city + district = a district profile. Sale and rent are reported separately. Each figure has activeCount (public listings in scope) and sampleCount (the cleaned sample behind the statistic); below 10 sampled listings it is withheld. Pass locale.",
+    "description": "Use this when the user asks about prices in Northern Cyprus: statistics from asking prices of active public listings (not sales, valuations or forecasts). No city = the island by city; one city = its districts; several = side by side; city + district = a district profile. Sale and rent are reported separately. Each figure has activeCount (public listings in scope) and sampleCount (the cleaned sample behind it); below 10 sampled listings it is withheld. Pass locale.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4342,7 +4378,7 @@
         },
         "propertyType": {
           "type": "array",
-          "description": "Limit to property types or groups, e.g. [\"apartment\"] or [\"house\"]. Price statistics cover residential types only.",
+          "description": "Limit to property types or groups, e.g. [\"apartment\"] or [\"house\"]. Land and commercial figures, where shown, are per single type (e.g. [\"shop\"]).",
           "items": {
             "type": "string",
             "description": "A property type (apartment, villa, penthouse, studio, ...) or a group (house, land, commercial)."
@@ -4430,10 +4466,22 @@
         "methodology": {
           "type": "string"
         },
+        "measure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "methodologyVersion": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
         "totals": {
           "type": "object",
           "additionalProperties": true,
-          "description": "Per deal: activeCount and sampleCount summed over the scope."
+          "description": "Per deal: activeCount and sampleCount."
         },
         "cities": {
           "type": "array",
@@ -4453,7 +4501,7 @@
               },
               "activeCount": {
                 "type": "number",
-                "description": "Every public listing in the scope (any property type)."
+                "description": "Every public listing in the scope, any type."
               },
               "sampleCount": {
                 "type": "number",
@@ -4469,7 +4517,7 @@
                   "null"
                 ],
                 "additionalProperties": true,
-                "description": "nRaw, nUnique, nDuplicates, nIqrExcluded, nOtherExcluded and nNotIndexEligible (= activeCount - nRaw); null when the engine has no waterfall."
+                "description": "nRaw, nUnique, nDuplicates, nIqrExcluded, nOtherExcluded, nNotIndexEligible; null without a waterfall."
               },
               "status": {
                 "type": "string",
@@ -4478,7 +4526,7 @@
                   "preliminary",
                   "collecting"
                 ],
-                "description": "Capped at preliminary when one office dominates the sample (statusNote single_office)."
+                "description": "preliminary when one office dominates (statusNote single_office)."
               },
               "statusNote": {
                 "type": [
@@ -4522,6 +4570,18 @@
                 "description": "Sale only."
               },
               "medianPrice": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "averagePricePerSqm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "averagePrice": {
                 "type": [
                   "number",
                   "null"
@@ -4576,13 +4636,13 @@
           "items": {
             "type": "object",
             "additionalProperties": true,
-            "description": "{ type, cities } with the same city rows as `cities`."
+            "description": "{ type, cities }."
           }
         },
         "district": {
           "type": "object",
           "additionalProperties": true,
-          "description": "District profile: sale and rent statistics, personas, asking-rent ratio and listing details."
+          "description": "District profile: sale/rent statistics, personas, asking-rent ratio, listing details."
         },
         "code": {
           "type": "string",
@@ -4593,7 +4653,7 @@
           "items": {
             "type": "object",
             "additionalProperties": true,
-            "description": "code, field, message and, where there is one, allowedValues and suggestion."
+            "description": "code, field, message, allowedValues, suggestion."
           }
         },
         "suggestions": {
@@ -4621,13 +4681,13 @@
     },
     "_meta": {
       "ui": {
-        "resourceUri": "ui://evlek/price-index-v3-9.html",
+        "resourceUri": "ui://evlek/price-index-v7.html",
         "visibility": [
           "model",
           "app"
         ]
       },
-      "openai/outputTemplate": "ui://evlek/price-index-v3-9.html",
+      "openai/outputTemplate": "ui://evlek/price-index-v7.html",
       "openai/toolInvocation/invoking": "Building market statistics…",
       "openai/toolInvocation/invoked": "Market statistics ready.",
       "openai/widgetDescription": "The widget already shows the table; reply in at most 2 sentences and do not restate it. These are asking prices of live listings, not sale prices. Do not show technical codes."
@@ -4636,7 +4696,7 @@
   {
     "name": "list_locations",
     "title": "List Evlek locations",
-    "description": "List the places Evlek knows in Northern Cyprus (6 cities, districts, villages, sub-areas, landmarks, the Karpaz region) with their public sale and long-term rent listing counts. Call it first when unsure how a place is spelled: every name and id returned is accepted as place input. Pass `city` (any spelling or language) for one place in detail. Names are Turkish or Latin; Russian, German and Arabic spellings are accepted as input but not listed.",
+    "description": "Use this when unsure how a place is spelled or which places exist: the places Evlek knows in Northern Cyprus (6 cities, districts, villages, sub-areas, landmarks, the Karpaz region) with their public sale and long-term rent listing counts. Every name and id returned is accepted as place input. Pass `city` (any spelling or language) for one place in detail. Names are Turkish or Latin; Russian, German and Arabic spellings are accepted as input but not listed.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -5425,7 +5485,7 @@
   {
     "name": "convert_currency",
     "title": "Currency conversion (GBP/EUR/USD/TRY)",
-    "description": "Converts an amount between GBP, EUR, USD and TRY with the exchange rates Evlek stores (refreshed daily) and returns all four equivalents. Currency conversion only: no payment plan, deposit or instalment schedule, tax, fee or acquisition-cost estimate, no advice. Rates older than 24 hours are flagged as stale; beyond 72 hours (or when none are stored) no conversion is produced (FX_UNAVAILABLE).",
+    "description": "Use this when the user wants an amount in another currency: converts between GBP, EUR, USD and TRY with the exchange rates Evlek stores (refreshed daily) and returns all four equivalents. Currency conversion only: no payment plan, deposit or instalment schedule, tax, fee or acquisition-cost estimate, no advice. Rates older than 24 hours are flagged as stale; beyond 72 hours (or when none are stored) no conversion is produced (FX_UNAVAILABLE).",
     "inputSchema": {
       "type": "object",
       "properties": {
